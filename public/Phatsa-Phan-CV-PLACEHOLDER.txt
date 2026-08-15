@@ -1,0 +1,5 @@
+Place your real CV PDF here:
+
+public/Phatsa-Phan-CV.pdf
+
+The website already links the Download CV button to /Phatsa-Phan-CV.pdf.

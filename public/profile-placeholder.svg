@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Profile photo placeholder">
+  <rect width="600" height="720" fill="#0f172a"/>
+  <circle cx="300" cy="248" r="112" fill="#1e40af"/>
+  <path d="M128 640c28-132 111-204 172-204s144 72 172 204" fill="#155e75"/>
+  <text x="300" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff">PP</text>
+  <text x="300" y="692" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#cbd5e1">Replace with your photo</text>
+</svg>
