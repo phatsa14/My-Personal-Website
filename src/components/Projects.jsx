@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
 import { projectCategories, projects } from '../data/projects.js';
+import { useLocale } from '../i18n.jsx';
 
 const projectIcons = {
   barcode: Barcode,
@@ -21,6 +22,7 @@ const projectIcons = {
 };
 
 export default function Projects() {
+  const { t } = useLocale();
   const [activeCategory, setActiveCategory] = useState('All');
 
   const filteredProjects = useMemo(() => {
@@ -34,7 +36,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section-band">
       <div className="container-page">
-        <SectionHeading eyebrow="Projects" title="Project Portfolio">
+        <SectionHeading eyebrow={t('projects')} title={t('projectsTitle')}>
           Practical projects from web development, data tracking, automation, systems thinking, and academic
           learning.
         </SectionHeading>

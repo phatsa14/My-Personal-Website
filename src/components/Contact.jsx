@@ -1,17 +1,20 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, Music2, Play, Send } from 'lucide-react';
+import { Github, Instagram, Linkedin, Mail, Music2, Play, Send } from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
 import { personalInfo, socialLinks } from '../data/site.js';
+import { useLocale } from '../i18n.jsx';
 
 const contactIcons = {
   LinkedIn: Linkedin,
   GitHub: Github,
+  Instagram,
   YouTube: Play,
   TikTok: Music2,
 };
 
 export default function Contact() {
+  const { t } = useLocale();
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (event) => {
@@ -25,7 +28,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section-band soft-band">
       <div className="container-page">
-        <SectionHeading eyebrow="Let's Connect" title="Let's Connect">
+        <SectionHeading eyebrow={t('contact')} title={t('contactTitle')}>
           Open to conversations about IT, systems, data, logistics technology, learning, projects, and career
           growth.
         </SectionHeading>
@@ -38,7 +41,7 @@ export default function Contact() {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55 }}
           >
-            <h3 className="text-xl font-bold text-ink dark:text-white">Contact Information</h3>
+            <h3 className="text-xl font-bold text-ink dark:text-white">{t('contactInfo')}</h3>
             <a className="mt-5 flex items-center gap-3 rounded-lg border border-slate-200 p-4 text-slate-700 transition hover:border-signal hover:text-signal dark:border-white/10 dark:text-slate-200 dark:hover:border-mint dark:hover:text-mint" href={`mailto:${personalInfo.email}`}>
               <Mail size={20} />
               {personalInfo.email}
@@ -76,7 +79,7 @@ export default function Contact() {
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="grid gap-2 text-sm font-semibold text-ink dark:text-white">
-                Name
+                {t('name')}
                 <input className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-slate-800 dark:border-white/10 dark:bg-white/5 dark:text-white" name="name" type="text" required />
               </label>
               <label className="grid gap-2 text-sm font-semibold text-ink dark:text-white">
@@ -85,16 +88,16 @@ export default function Contact() {
               </label>
             </div>
             <label className="mt-5 grid gap-2 text-sm font-semibold text-ink dark:text-white">
-              Subject
+              {t('subject')}
               <input className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-slate-800 dark:border-white/10 dark:bg-white/5 dark:text-white" name="subject" type="text" required />
             </label>
             <label className="mt-5 grid gap-2 text-sm font-semibold text-ink dark:text-white">
-              Message
+              {t('message')}
               <textarea className="min-h-36 rounded-lg border border-slate-200 bg-white px-4 py-3 text-slate-800 dark:border-white/10 dark:bg-white/5 dark:text-white" name="message" required />
             </label>
             <button className="button-primary mt-6 w-full sm:w-auto" type="submit">
               <Send size={18} />
-              Send Message
+              {t('send')}
             </button>
             {submitted ? (
               <p className="mt-4 rounded-lg bg-mint/10 p-4 text-sm text-slate-700 dark:text-slate-200">

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Linkedin, Music2, Play } from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
 import { socialLinks } from '../data/site.js';
+import { useLocale } from '../i18n.jsx';
 
 const contentChannels = [
   {
@@ -26,10 +27,11 @@ function getUrl(name) {
 }
 
 export default function Content() {
+  const { t } = useLocale();
   return (
     <section id="content" className="section-band">
       <div className="container-page">
-        <SectionHeading eyebrow="Beyond Work" title="Beyond Work">
+        <SectionHeading eyebrow={t('content')} title={t('contentTitle')}>
           My online presence is part of the brand too: learning in public, sharing progress, and connecting
           with people who care about growth.
         </SectionHeading>

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { BookOpen, BriefcaseBusiness, Code2, Flag, GraduationCap, Rocket } from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
+import { useLocale } from '../i18n.jsx';
 
 const journeyItems = [
   {
@@ -36,10 +37,11 @@ const journeyItems = [
 ];
 
 export default function Journey() {
+  const { t } = useLocale();
   return (
     <section id="journey" className="section-band">
       <div className="container-page">
-        <SectionHeading eyebrow="My Journey" title="My Journey" align="center">
+        <SectionHeading eyebrow={t('journey')} title={t('journeyTitle')} align="center">
           A simple view of how learning, work, systems, and projects connect into the next chapter.
         </SectionHeading>
 

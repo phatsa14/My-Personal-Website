@@ -15,19 +15,21 @@ export const personalInfo = {
   name: 'Phatsa Phan',
   displayName: 'Phatsa',
   title: 'IT & Systems | Data | Logistics Technology',
-  email: 'your.email@example.com',
-  cvUrl: '/Phatsa-Phan-CV.pdf',
-  profileImage: '/profile-placeholder.svg',
+  email: 'phatsaphan9@gmail.com',
+  cvUrl: '?cv=1',
+  profileImage: '/DSC_1874 (5).jpg',
   motto: 'Learn. Build. Grow.',
-  summary:
-    'Learning, building, and growing through technology, systems, data, and real-world experience.',
+  summary: 'A personal brand built around practical learning and steady progress.',
 };
 
 export const socialLinks = [
-  { label: 'LinkedIn', url: 'https://linkedin.com/in/YOUR_USERNAME' },
-  { label: 'GitHub', url: 'https://github.com/YOUR_USERNAME' },
-  { label: 'YouTube', url: 'https://youtube.com/@YOUR_USERNAME' },
-  { label: 'TikTok', url: 'https://tiktok.com/@YOUR_USERNAME' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/phatsa-phan/' },
+  {
+    label: 'Instagram',
+    url: 'https://www.instagram.com/sasa.0101noedited/?igsh=aDNqejQzY3g2NWFv&utm_source=qr',
+  },
+  { label: 'YouTube', url: 'https://www.youtube.com/@p-phatsa' },
+  { label: 'TikTok', url: 'https://www.tiktok.com/@sasaunfiltered1?is_from_webapp=1&sender_device=pc' },
 ];
 
 export const quickFacts = [

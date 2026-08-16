@@ -2,12 +2,14 @@ import { motion } from 'framer-motion';
 import { Award, GraduationCap } from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
 import { certificates, education } from '../data/education.js';
+import { useLocale } from '../i18n.jsx';
 
 export default function Education() {
+  const { t } = useLocale();
   return (
     <section id="education" className="section-band soft-band">
       <div className="container-page">
-        <SectionHeading eyebrow="Education" title="Education & Training">
+        <SectionHeading eyebrow={t('education')} title={t('educationTitle')}>
           Editable education and certificate information, structured so you can replace placeholders with
           exact university, date, status, and training details later.
         </SectionHeading>
@@ -35,7 +37,7 @@ export default function Education() {
 
             <div className="mt-7 grid gap-6 md:grid-cols-2">
               <div>
-                <h4 className="font-bold text-ink dark:text-white">Major Projects</h4>
+                <h4 className="font-bold text-ink dark:text-white">{t('majorProjects')}</h4>
                 <ul className="mt-3 grid gap-2">
                   {education.majorProjects.map((project) => (
                     <li key={project} className="text-sm leading-7 text-slate-600 dark:text-slate-300">
@@ -45,7 +47,7 @@ export default function Education() {
                 </ul>
               </div>
               <div>
-                <h4 className="font-bold text-ink dark:text-white">Relevant Skills</h4>
+                <h4 className="font-bold text-ink dark:text-white">{t('relevantSkills')}</h4>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {education.relevantSkills.map((skill) => (
                     <span
@@ -71,7 +73,7 @@ export default function Education() {
               <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-mint/10 text-mint">
                 <Award size={21} aria-hidden="true" />
               </span>
-              <h3 className="text-xl font-bold text-ink dark:text-white">Certificates & Training</h3>
+              <h3 className="text-xl font-bold text-ink dark:text-white">{t('certificates')}</h3>
             </div>
             <div className="mt-5 grid gap-3">
               {certificates.map((certificate) => (

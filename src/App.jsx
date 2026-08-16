@@ -11,7 +11,9 @@ import Goals from './components/Goals.jsx';
 import Content from './components/Content.jsx';
 import BrandStatement from './components/BrandStatement.jsx';
 import Contact from './components/Contact.jsx';
+import CV from './components/CV.jsx';
 import Footer from './components/Footer.jsx';
+import { LocaleProvider } from './i18n.jsx';
 
 function getInitialTheme() {
   if (typeof window === 'undefined') {
@@ -28,6 +30,8 @@ function getInitialTheme() {
 
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
+  const isCvPage =
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('cv') === '1';
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -39,7 +43,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-night dark:text-slate-100">
+    <LocaleProvider>
+    {isCvPage ? <CV /> : <div className="min-h-screen overflow-hidden bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-night dark:text-slate-100">
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
@@ -55,6 +60,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-    </div>
+    </div>}
+    </LocaleProvider>
   );
 }

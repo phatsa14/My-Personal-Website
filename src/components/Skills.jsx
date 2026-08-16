@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Blocks, Code2, Database, GitBranch, LineChart, Settings2 } from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
 import { skillGroups } from '../data/skills.js';
+import { useLocale } from '../i18n.jsx';
 
 const icons = {
   Programming: Code2,
@@ -13,10 +14,11 @@ const icons = {
 };
 
 export default function Skills() {
+  const { t } = useLocale();
   return (
     <section id="skills" className="section-band soft-band">
       <div className="container-page">
-        <SectionHeading eyebrow="Skills" title="Technical Skills">
+        <SectionHeading eyebrow={t('skills')} title={t('skillsTitle')}>
           Skill cards show areas I am learning and using. I avoid fake percentage bars because growth is more
           honest when it is shown through projects and real work.
         </SectionHeading>

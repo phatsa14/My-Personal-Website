@@ -2,15 +2,14 @@ import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
 import { personalInfo, quickFacts } from '../data/site.js';
+import { useLocale } from '../i18n.jsx';
 
 export default function About() {
+  const { t } = useLocale();
   return (
     <section id="about" className="section-band soft-band">
       <div className="container-page">
-        <SectionHeading eyebrow="About Me" title="About Me">
-          I&apos;m interested in how technology connects with real work: systems, data, business processes,
-          logistics technology, automation, continuous learning, and personal development.
-        </SectionHeading>
+        <SectionHeading eyebrow={t('aboutTitle')} title={t('aboutTitle')}>{t('aboutIntro')}</SectionHeading>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <motion.div

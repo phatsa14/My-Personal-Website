@@ -2,12 +2,14 @@ import { motion } from 'framer-motion';
 import { Route } from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
 import { goals } from '../data/goals.js';
+import { useLocale } from '../i18n.jsx';
 
 export default function Goals() {
+  const { t } = useLocale();
   return (
     <section id="goals" className="section-band soft-band">
       <div className="container-page">
-        <SectionHeading eyebrow="Where I'm Going" title="Where I'm Going">
+        <SectionHeading eyebrow={t('goals')} title={t('goalsTitle')}>
           A future roadmap, not a guarantee. These are directions I want to grow toward through learning,
           practice, and real professional experience.
         </SectionHeading>

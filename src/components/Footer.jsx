@@ -1,14 +1,17 @@
-import { Github, Linkedin, Music2, Play } from 'lucide-react';
+import { Github, Instagram, Linkedin, Music2, Play } from 'lucide-react';
 import { navItems, personalInfo, socialLinks } from '../data/site.js';
+import { useLocale } from '../i18n.jsx';
 
 const iconMap = {
   LinkedIn: Linkedin,
   GitHub: Github,
   YouTube: Play,
   TikTok: Music2,
+  Instagram: Instagram,
 };
 
 export default function Footer() {
+  const { t } = useLocale();
   return (
     <footer className="border-t border-slate-200 bg-white py-10 dark:border-white/10 dark:bg-night">
       <div className="container-page">
@@ -20,7 +23,7 @@ export default function Footer() {
           <nav className="flex flex-wrap gap-3" aria-label="Footer navigation">
             {navItems.map((item) => (
               <a key={item.href} className="text-sm text-slate-600 transition hover:text-signal dark:text-slate-300 dark:hover:text-mint" href={item.href}>
-                {item.label}
+                {t(item.label.toLowerCase())}
               </a>
             ))}
           </nav>

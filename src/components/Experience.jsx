@@ -2,12 +2,14 @@ import { motion } from 'framer-motion';
 import { BriefcaseBusiness, CalendarDays, MapPin } from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
 import { experiences } from '../data/experience.js';
+import { useLocale } from '../i18n.jsx';
 
 export default function Experience() {
+  const { t } = useLocale();
   return (
     <section id="experience" className="section-band">
       <div className="container-page">
-        <SectionHeading eyebrow="Experience" title="Professional Experience">
+        <SectionHeading eyebrow={t('experience')} title={t('experienceTitle')}>
           A practical timeline of system support, WMS operations, logistics processes, reporting, and
           hands-on project learning.
         </SectionHeading>
